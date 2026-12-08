@@ -6,6 +6,7 @@ mod day3;
 mod day4;
 mod day5;
 mod day6;
+mod day7;
 
 fn main() -> anyhow::Result<()> {
     let args = args().collect::<Vec<_>>();
@@ -23,7 +24,9 @@ fn main() -> anyhow::Result<()> {
         4 => day4::day4()?,
         5 => day5::day5()?,
         6 => day6::day6()?,
-        _ => panic!(),
+        7 => day7::day7()?,
+        8..=12 => panic!("Not implemented yet"),
+        _ => panic!("Invalid day"),
     };
 
     println!("Day {day} solution:\n{solution}");
