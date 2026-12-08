@@ -68,15 +68,3 @@ fn make_connections_map(input: &str) -> anyhow::Result<HashMap<u32, Vec<u32>>> {
 
     Ok(map)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // #[test]
-    // fn should_correctly_parse_input() {
-    //     let input = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3";
-
-    //     let map = make_connections_map(&input).unwrap();
-    // }
-}
