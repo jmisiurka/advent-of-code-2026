@@ -109,7 +109,7 @@ impl Map {
             self.resolve(id);
         }
 
-        return self.locations[index].coordinates.unwrap();
+        self.locations[index].coordinates.unwrap()
     }
 }
 

@@ -19,7 +19,7 @@ fn day6_part1(input: &mut HashMap<u32, Vec<u32>>) -> anyhow::Result<u32> {
             .collect::<HashMap<_, _>>();
 
         // remove border lights from remaining connections, leaving the n+1 layer as the border
-        for (_, connected) in input.iter_mut() {
+        for connected in input.values_mut() {
             for id in border.keys() {
                 connected
                     .extract_if(0..connected.len(), |x| x == id)
@@ -43,19 +43,15 @@ fn make_connections_map(input: &str) -> anyhow::Result<HashMap<u32, Vec<u32>>> {
 
     for line in input.lines() {
         let (light_id, connected) = line.split_once('-').ok_or(anyhow!("Failed to split"))?;
-        let light_id = u32::from_str_radix(light_id, 10)?;
+        let light_id = light_id.parse::<u32>()?;
 
         let connected = connected.split(',');
-        if !map.contains_key(&light_id) {
-            map.insert(light_id, vec![]);
-        }
+        map.entry(light_id).or_insert_with(Vec::new);
 
         for id in connected {
-            let id = u32::from_str_radix(id, 10)?;
+            let id = id.parse::<u32>()?;
 
-            if !map.contains_key(&id) {
-                map.insert(id, vec![]);
-            }
+            map.entry(id).or_insert_with(Vec::new);
 
             map.get_mut(&light_id)
                 .ok_or(anyhow!("Failed to get entry for {light_id}"))?
